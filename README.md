@@ -20,7 +20,8 @@ Machine Learning Engineering Intern at Elevvo · Computer Science student at Ahr
 ## Skills
 
 - **Machine learning:** scikit-learn, XGBoost, LightGBM, CatBoost, probability calibration, SHAP, LIME
-- **Deep learning:** PyTorch, YOLOv8, Hugging Face Transformers, TensorFlow
-- **Serving and MLOps:** FastAPI, Streamlit, Docker, MLflow, GitHub Actions, Azure Container Instances
-- **Data:** pandas, NumPy, Matplotlib, Seaborn
-- **Languages:** Python, C#, JavaScript, HTML/CSS
+- **Deep learning:** PyTorch, TensorFlow, Keras, YOLOv8
+- **NLP and LLMs:** Hugging Face Transformers, spaCy, LangChain, Ollama
+- **Serving and MLOps:** FastAPI, Flask, Streamlit, Docker, Kubernetes, MLflow, GitHub Actions, Azure, Linux
+- **Data:** pandas, NumPy, Matplotlib, Seaborn, Jupyter, MySQL
+- **Languages:** Python, C++, C#, JavaScript, HTML/CSS
