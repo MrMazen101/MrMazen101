@@ -1,27 +1,66 @@
-# Hi, I'm Mazen Yehia
+<div align="center">
 
-**Machine learning engineer in training: I build models and the APIs, dashboards and pipelines around them.**
+<img src="assets/banner.svg" width="100%" alt="Mazen Yehia Zaki, Machine Learning Engineer" />
 
-Machine Learning Engineering Intern at Elevvo · Computer Science student at Ahram Canadian University · DEPI machine learning track
+<br>
 
-[LinkedIn](https://www.linkedin.com/in/mazen-yehia-075a4a2b4) · [Email](mailto:yehiamazen216@gmail.com)
+<a href="https://www.linkedin.com/in/mazen-yehia-075a4a2b4"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:yehiamazen216@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<img src="https://img.shields.io/badge/Discord-mr__mazenn1-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="Discord: mr_mazenn1" />
+<img src="https://komarev.com/ghpvc/?username=MrMazen101&label=Profile%20views&color=fe428e&style=for-the-badge" alt="Profile views" />
 
-## Selected projects
+</div>
 
-| Project | What it does | Built with |
-|---|---|---|
-| [**Bank churn API and retraining**](https://github.com/MrMazen101/Customer-Churn-Prediction-Automated-Retraining-System) | Serves churn predictions, and replaces the model only when a retrained one scores better | FastAPI, MLflow, Docker, Streamlit |
-| [**Blood cell analysis**](https://github.com/MrMazen101/An-End-to-End-AI-Medical-Assistant-for-Blood-Cell-Analysis-) | Detects and classifies white blood cells, then drafts a summary with an LLM (detector mAP@50: 0.88) | YOLOv8, PyTorch, Groq |
-| [**Bank churn modelling**](https://github.com/MrMazen101/AMIT-Ramadan-AI-Challenge) | Calibrated stacking ensemble with SHAP and LIME explanations (test ROC AUC: 0.869) | scikit-learn, XGBoost, LightGBM, CatBoost |
-| [**Review sentiment**](https://github.com/MrMazen101/product-review-sentiment) | Compares classic models on 50K reviews, with an API and a DistilBERT app | spaCy, scikit-learn, Transformers |
-| [**Image processing tool**](https://github.com/MrMazen101/image-processing-vision-tool) | Desktop app for edge detection, denoising, morphology and segmentation | OpenCV, PyQt5 |
-| [**Happy Farm**](https://github.com/MrMazen101/HappyFarm) | 3D farming and defense game | Unity 6, C# |
+### 👋 About me
 
-## Skills
+I'm a Machine Learning Engineering Intern at **Elevvo**, working on the gap between data science and scalable deployment.
 
-- **Machine learning:** scikit-learn, XGBoost, LightGBM, CatBoost, probability calibration, SHAP, LIME
-- **Deep learning:** PyTorch, TensorFlow, Keras, YOLOv8
-- **NLP and LLMs:** Hugging Face Transformers, spaCy, LangChain, Ollama
-- **Serving and MLOps:** FastAPI, Flask, Streamlit, Docker, Kubernetes, MLflow, GitHub Actions, Azure, Linux
-- **Data:** pandas, NumPy, Matplotlib, Seaborn, Jupyter, MySQL
-- **Languages:** Python, C++, C#, JavaScript, HTML/CSS
+- 🔭 **Working on:** **Anomify**, a real-time anomaly detection system for IoT sensor streams on Azure, and a **Product Review Sentiment Analysis Suite** with BERT
+- 🌱 **Learning:** advanced MLOps, model calibration, interpretability with SHAP and LIME, and GCP architectures
+- 👯 **Collaborate with me on:** end-to-end machine learning pipelines, open-source AI projects and scalable data science solutions
+- ⚡ **Fun fact:** when I'm not training models, I'm at the gym, hanging out with my cats, or searching for the best street food in town
+
+### 🛠️ Languages and tools
+
+<div align="center">
+
+<h4>Machine Learning &amp; AI</h4>
+<p>
+<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv" height="48" alt="pytorch, tensorflow, sklearn, opencv" />
+<img src="assets/keras.svg" height="48" alt="keras" title="keras" />
+<img src="assets/huggingface.svg" height="48" alt="huggingface" title="huggingface" />
+<img src="assets/langchain.svg" height="48" alt="langchain" title="langchain" />
+<img src="assets/ollama.svg" height="48" alt="ollama" title="ollama" />
+<img src="assets/spacy.svg" height="48" alt="spacy" title="spacy" />
+</p>
+
+<h4>Data Science &amp; Analysis</h4>
+<p>
+<img src="assets/pandas.svg" height="48" alt="pandas" title="pandas" />
+<img src="assets/numpy.svg" height="48" alt="numpy" title="numpy" />
+<img src="assets/matplotlib.svg" height="48" alt="matplotlib" title="matplotlib" />
+<img src="assets/jupyter.svg" height="48" alt="jupyter" title="jupyter" />
+</p>
+
+<h4>MLOps, Cloud &amp; Backend</h4>
+<p>
+<img src="https://skillicons.dev/icons?i=azure,docker,kubernetes,linux,githubactions,fastapi,flask,mysql" height="48" alt="azure, docker, kubernetes, linux, githubactions, fastapi, flask, mysql" />
+<img src="assets/mlflow.svg" height="48" alt="mlflow" title="mlflow" />
+<img src="assets/streamlit.svg" height="48" alt="streamlit" title="streamlit" />
+</p>
+
+<h4>Languages</h4>
+<p>
+<img src="https://skillicons.dev/icons?i=py,cpp,cs,js,html,css" height="48" alt="py, cpp, cs, js, html, css" />
+</p>
+
+</div>
+
+### 📈 GitHub analytics
+
+<div align="center">
+
+<img src="https://streak-stats.demolab.com/?user=MrMazen101&theme=radical&hide_border=true" height="180" alt="Contribution streak" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MrMazen101&layout=compact&theme=radical&hide_border=true&langs_count=6&hide=jupyter%20notebook,html" height="180" alt="Most used languages" />
+
+</div>
