@@ -1,13 +1,15 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Mazen Yehia Zaki, Machine Learning Engineer. AI, data science, machine learning and MLOps" />
+<img src="assets/header.svg" width="100%" alt="Mazen Yehia Zaki, AI and Machine Learning Engineer. Computer vision, NLP, data science and MLOps" />
 
 <a href="https://www.linkedin.com/in/mazen-yehia-075a4a2b4"><img src="assets/btn-linkedin.svg" width="23%" alt="LinkedIn" title="LinkedIn" /></a>
 <a href="mailto:yehiamazen216@gmail.com"><img src="assets/btn-email.svg" width="23%" alt="Email yehiamazen216@gmail.com" title="Email yehiamazen216@gmail.com" /></a>
 <img src="assets/btn-discord.svg" width="23%" alt="Discord: mr_mazenn1" title="Discord: mr_mazenn1" />
 <a href="https://github.com/MrMazen101/portfolio"><img src="assets/btn-projects.svg" width="23%" alt="All projects" title="All projects" /></a>
 
-<img src="assets/sheet.svg" width="100%" alt="Character sheet. Class: Machine Learning Engineer. Guild: Elevvo, ML engineering intern. Main skills: computer vision, NLP, tabular ML. Data: cleaning, dashboards, SHAP, LIME. MLOps: FastAPI, Docker, MLflow, retraining. Weapons: Python, C++, C#, JavaScript. Side quests: Unity games, augmented reality, drones" />
+<img src="assets/brain.svg" width="100%" alt="AI core: a neural network running examples from my projects. Cell images: find cells. News text: sort topics. Card payments: catch fraud. Plant sensors: spot attacks. Every model goes from data to training, testing, deployment and retraining" />
+
+<img src="assets/sheet.svg" width="100%" alt="Character sheet. Class: AI and Machine Learning Engineer. Guild: Elevvo, ML engineering intern. Main skills: computer vision, NLP, tabular ML. Data: cleaning, dashboards, SHAP, LIME. MLOps: FastAPI, Docker, MLflow, retraining. Weapons: Python, C++, C#, JavaScript. Side quests: Unity games, augmented reality, drones" />
 
 <img src="assets/game.svg" width="100%" alt="My GitHub contributions over the last 12 months, cleared week by week by a pixel tank" />
 

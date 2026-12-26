@@ -121,18 +121,26 @@ def header(d):
     b.append(f'<g class="face"><g shape-rendering="crispEdges">{cells(face, fx, fy, s)}</g></g><rect x="{fx}" y="{fy}" width="{pw}" height="{ph}" fill="url(#led)"/><rect class="beam" x="{fx}" y="{fy}" width="{pw}" height="5" fill="{MAIN}" opacity="0"/>')
     for ax, ay, dx, dy in ((fx - 14, fy - 14, 1, 1), (fx + pw + 14, fy - 14, -1, 1), (fx - 14, fy + ph + 14, 1, -1), (fx + pw + 14, fy + ph + 14, -1, -1)):
         b.append(f'<path class="sel" d="M{ax + 34 * dx} {ay}H{ax}V{ay + 34 * dy}" fill="none" stroke="{MAIN}" stroke-width="6"/>')
+    # face detection overlay
+    at = lambda X, Y: (fx + pw - (X - 90) * .36, fy + Y * .36)
+    pts = [at(*q) for q in ((372, 462), (547, 462), (450, 560), (388, 655), (518, 650), (440, 787))]
+    (x1, y0), (x0, y1) = at(222, 45), at(757, 800)
+    mesh = ''.join(f'M{pts[i][0]:.0f} {pts[i][1]:.0f}L{pts[j][0]:.0f} {pts[j][1]:.0f}' for i, j in ((0, 1), (0, 2), (1, 2), (2, 3), (2, 4), (3, 4), (3, 5), (4, 5)))
+    b.append(f'<g class="cv" opacity="0"><path d="{mesh}" stroke="{TEXT}" stroke-width="1.5" opacity=".7"/>' + ''.join(f'<rect x="{X - 4:.0f}" y="{Y - 4:.0f}" width="8" height="8" fill="{TEXT}"/>' for X, Y in pts))
+    b.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" fill="none" stroke="{TEXT}" stroke-width="3"/><rect x="{fx}" y="{fy + ph - 30}" width="{pw}" height="30" fill="{TEXT}"/>' + px('PLAYER DETECTED', fx + pw / 2, fy + ph - 23, 2.3, BG, 'middle') + '</g>')
     # name
     x = 392
     b.append(px('PLAYER 1', x, 88, 3, MAIN))
     b.append(px('MAZEN', x + 5, 129, 15.6, '#0f3f66', gap=2.4) + px('MAZEN', x, 124, 15.6, 'url(#neon)', gap=2.4))
     b.append(px('YEHIA ZAKI', x, 252, 4.4, TEXT))
     b.append(f'<rect x="{x}" y="300" width="464" height="76" fill="{BG}" stroke="{MAIN}" stroke-width="3"/>')
-    b.append(px('MACHINE LEARNING ENGINEER', x + 232, 312, 2.7, MAIN, 'middle') + px('AI - DATA SCIENCE - ML - MLOPS', x + 232, 346, 2.4, MAIN, 'middle'))
+    b.append(px('AI & MACHINE LEARNING ENGINEER', x + 232, 313, 2.45, MAIN, 'middle') + px('VISION - NLP - DATA - MLOPS', x + 232, 346, 2.4, MAIN, 'middle'))
     b.append(f'<g class="blink"><rect x="{x + 92}" y="404" width="280" height="42" fill="{BG}" rx="4"/>{px("PRESS START", x + 232, 414, 3.4, MAIN, "middle")}</g>')
     css = TW + '''.fl{animation:fl 4s cubic-bezier(.6,0,.95,.6) infinite}@keyframes fl{from{transform:translateY(0)}to{transform:translateY(130px)}}
 .face{animation:in 1.6s steps(30) 1,gl 8s steps(1) 2s infinite}@keyframes in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes gl{0%{transform:none}96%{transform:translate(6px,0)}97%{transform:translate(-5px,0)}98%{transform:translate(3px,0)}99%{transform:none}}
 .beam{animation:beam 1.6s linear 1}@keyframes beam{from{opacity:1;transform:translateY(0)}to{opacity:1;transform:translateY(355px)}}
+.cv{animation:cv 7s steps(1) 1.8s infinite}@keyframes cv{0%{opacity:1}3%{opacity:0}6%{opacity:1}50%,to{opacity:0}}
 .sel{animation:sel 1s steps(2) infinite}@keyframes sel{to{opacity:.25}}'''
     defs = f'<pattern id="led" width="{s}" height="{s}" patternUnits="userSpaceOnUse" x="{fx}" y="{fy}"><path d="M0 {s}H{s}V0" fill="none" stroke="{BG}" stroke-opacity=".3" stroke-width=".8"/></pattern><linearGradient id="neon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TEXT}"/><stop offset=".5" stop-color="{SOFT}"/><stop offset="1" stop-color="{MAIN}"/></linearGradient>'
     svg('header.svg', W, H, ''.join(b), css, 'Mazen Yehia Zaki, Machine Learning Engineer', MAIN, defs)
@@ -142,9 +150,54 @@ def bar(title, w, colour, right=''):
     return f'<rect width="{w}" height="62" fill="{PANEL}"/><rect y="60" width="{w}" height="3" fill="{colour}"/>' + px(title, 32, 20, 3.4, colour) + (px(right, w - 32, 23, 2.6, DIM, 'end') if right else '')
 
 
+def brain():
+    """A small neural network that runs four examples taken from real projects."""
+    W, H, T, P = 900, 452, 12, 3
+    jobs = [('CELL IMAGES', 'FIND CELLS'), ('NEWS TEXT', 'SORT TOPICS'), ('CARD PAYMENTS', 'CATCH FRAUD'), ('PLANT SENSORS', 'SPOT ATTACKS')]
+    xs, ns = (262, 356, 450, 544, 638), (4, 6, 7, 6, 4)
+    pos = [[(x, 214 + (i - (n - 1) / 2) * (66 if n == 4 else 38)) for i in range(n)] for x, n in zip(xs, ns)]
+    r = random.Random(12)
+    wire = lambda pairs: ''.join(f'M{a[0]:g} {a[1]:g}L{c[0]:g} {c[1]:g}' for a, c in pairs)
+    node = lambda q, z, c: f'<rect x="{q[0] - z / 2:g}" y="{q[1] - z / 2:g}" width="{z}" height="{z}" fill="{c}"/>'
+    pc = lambda v: f'{100 * v / T:.2f}%'
+    b = [f'<path d="{wire([(a, c) for k in range(4) for a in pos[k] for c in pos[k + 1]])}" stroke="{LINE}" stroke-width="1.3"/>']
+    css = ['.go{stroke-dasharray:9 7;animation:go .5s linear infinite}@keyframes go{to{stroke-dashoffset:-16}}']
+
+    def lit(name, start, end, body, on):
+        css.append(f'.{name}{{animation:{name} {T}s steps(1) infinite}}@keyframes {name}{{0%{{opacity:0}}{pc(start)}{{opacity:1}}{pc(end)},to{{opacity:0}}}}')
+        return f'<g class="{name}" opacity="{int(on)}">{body}</g>'
+
+    top = []
+    for p, (q, a) in enumerate(jobs):
+        on = [[p]] + [sorted(r.sample(range(n), 3)) for n in ns[1:4]] + [[p]]
+        t0, t1 = p * P + .1, (p + 1) * P - .1
+        yi, yo = pos[0][p][1], pos[4][p][1]
+        b.append(px(q, 240, yi - 8, 2.4, DIM, 'end') + px(a, 662, yo - 8, 2.4, DIM))
+        for k in range(4):
+            pairs = [(pos[k][i], pos[k + 1][j]) for i in on[k] for j in on[k + 1]]
+            b.append(lit(f'e{p}{k}', t0 + k * .35, t1, f'<path class="go" d="{wire(pairs)}" stroke="{MAIN}" stroke-width="3"/>', p == 0))
+        for k in range(5):
+            body = ''.join(node(pos[k][i], 24, MAIN) + node(pos[k][i], 14, TEXT) for i in on[k])
+            if k == 0:
+                body += px(q, 240, yi - 8, 2.4, TEXT, 'end')
+            if k == 4:
+                w = width(a, 2.4)
+                body += f'<rect x="654" y="{yo - 16:g}" width="{w + 16:g}" height="33" fill="{MAIN}"/>' + px(a, 662, yo - 8, 2.4, BG)
+            top.append(lit(f'n{p}{k}', t0 + max(k * .35 - .05, 0), t1, body, p == 0))
+    b += [node(q, 24, DEEP) + node(q, 14, BG) for col in pos for q in col] + top
+    # the way a model travels from data to production
+    steps = ('DATA', 'TRAIN', 'TEST', 'DEPLOY', 'RETRAIN')
+    b.append(f'<path d="M32 395H868" stroke="{LINE}" stroke-width="4"/>')
+    for i, n in enumerate(steps):
+        x = 32 + i * 171.5
+        b.append(f'<rect x="{x:g}" y="374" width="150" height="42" fill="{PANEL}" stroke="{DEEP}" stroke-width="3"/>' + px(n, x + 75, 387, 2.5, DIM, 'middle'))
+        b.append(lit(f'p{i}', i * T / 5, (i + 1) * T / 5, f'<rect x="{x:g}" y="374" width="150" height="42" fill="{MAIN}"/>' + px(n, x + 75, 387, 2.5, BG, 'middle'), i == 0))
+    svg('brain.svg', W, H, bar('AI CORE', W, MAIN, 'NEURAL NETWORK ONLINE') + ''.join(b), ''.join(css), 'A neural network running examples from my projects')
+
+
 def sheet(d):
     W = 900
-    rows = [('CLASS', 'Machine Learning Engineer', MAIN), ('GUILD', 'Elevvo, ML engineering intern', TEXT), None,
+    rows = [('CLASS', 'AI and Machine Learning Engineer', MAIN), ('GUILD', 'Elevvo, ML engineering intern', TEXT), None,
             ('MAIN SKILLS', 'computer vision, NLP, tabular ML', MAIN), ('DATA', 'cleaning, dashboards, SHAP, LIME', MAIN), ('MLOPS', 'FastAPI, Docker, MLflow, retraining', MAIN), ('WEAPONS', 'Python, C++, C#, JavaScript', MAIN), None,
             ('SIDE QUESTS', 'Unity games, augmented reality, drones', MAIN), ('SAVE FILES', f'{d["repos"]} public repos', MAIN), ('LAST 12 MONTHS', f'{d["total"]} contributions', MAIN)]
     b, y = [bar('CHARACTER SHEET', W, MAIN, 'MAZEN@ARCADE')], 104
@@ -297,4 +350,4 @@ if __name__ == '__main__':
     print('contributions', d['total'], 'counted', sum(c for w in d['weeks'] for _, c in w), 'repos', d['repos'])
     header(d), sheet(d), game(d)
     if 'live' not in sys.argv:
-        scores(), cards(), strips(), skills()
+        brain(), scores(), cards(), strips(), skills()
